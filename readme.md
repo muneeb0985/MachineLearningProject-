@@ -1,6 +1,6 @@
 # Continual Learning Engine (Desktop App)
 
-A production-grade Continual Learning (CL) desktop application built with **FastAPI**, **PyTorch**, **React (Tailwind CSS)**, and **Microsoft SQL Server**. The application addresses catastrophic forgetting on streaming financial data by implementing an **Experience Replay Memory Buffer** to incrementally update neural network weights without full retraining.
+A production-grade Continual Learning (CL) desktop application built with **FastAPI**, **PyTorch**, **React (Tailwind CSS)**, and **Microsoft SQL Server**. The application addresses catastrophic forgetting on streaming financial data by implementing an **Experience Replay Memory Buffer** to incrementally updating a  neural network weights without full retraining it from scratch
 
 ---
 
