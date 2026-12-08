@@ -1,4 +1,5 @@
-# Continual Learning Engine (Desktop Application)
+
+# 🧠 Continual Learning Engine
 
 <div align="center">
 
@@ -9,85 +10,103 @@
 ![SQL Server](https://img.shields.io/badge/Microsoft%20SQL%20Server-Database-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-Styling-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 
-**An Incremental Learning System Powered by Experience Replay**
+### An Incremental Learning System Powered by Experience Replay
 
-A desktop-based Continual Learning application designed to learn from incoming financial data streams while retaining previously learned patterns, using an Experience Replay Memory Buffer and PyTorch neural networks.
+A desktop-based Continual Learning application that learns from incoming financial data streams while retaining previously learned patterns through an Experience Replay Memory Buffer and PyTorch neural networks.
 
 </div>
 
 ---
 
-## Table of Contents
+## 📌 Table of Contents
 
-- [Overview](#overview)
-- [The Problem: Catastrophic Forgetting](#the-problem-catastrophic-forgetting)
-- [Project Objectives](#project-objectives)
-- [Core Features](#core-features)
-- [How Experience Replay Works](#how-experience-replay-works)
-- [System Architecture](#system-architecture)
-- [Continual Learning Workflow](#continual-learning-workflow)
-- [Technology Stack](#technology-stack)
-- [Database Design](#database-design)
-- [Model Checkpointing](#model-checkpointing)
-- [Application Screenshots](#application-screenshots)
-- [Installation and Setup](#installation-and-setup)
-- [Running the Application](#running-the-application)
-- [Project Structure](#project-structure)
-- [Technical Concepts Demonstrated](#technical-concepts-demonstrated)
-- [Future Improvements](#future-improvements)
-- [About the Project](#about-the-project)
+- [Overview](#-overview)
+- [The Problem: Catastrophic Forgetting](#-the-problem-catastrophic-forgetting)
+- [Project Objectives](#-project-objectives)
+- [Core Features](#-core-features)
+- [How Experience Replay Works](#-how-experience-replay-works)
+- [System Architecture](#-system-architecture)
+- [Continual Learning Workflow](#-continual-learning-workflow)
+- [Technology Stack](#-technology-stack)
+- [Database Design](#-database-design)
+- [Model Checkpointing](#-model-checkpointing)
+- [Application Screenshots](#-application-screenshots)
+- [Installation and Setup](#-installation-and-setup)
+- [Running the Application](#-running-the-application)
+- [Project Structure](#-project-structure)
+- [Technical Concepts Demonstrated](#-technical-concepts-demonstrated)
+- [Future Improvements](#-future-improvements)
+- [About the Project](#-about-the-project)
 
 ---
 
-## Overview
+## 📖 Overview
 
 The **Continual Learning Engine** is a desktop application that demonstrates how machine learning models can continuously learn from new data without completely retraining from scratch.
 
-Traditional machine learning workflows generally train a model on a fixed dataset. When new data becomes available, updating the model can cause it to lose patterns learned from previously observed data. This problem is known as **Catastrophic Forgetting**.
+Traditional machine learning models are generally trained on fixed datasets. When new data becomes available, updating the model using only recent observations can cause it to lose patterns learned from previous data. This problem is known as **Catastrophic Forgetting**.
 
-To address this challenge, the application implements an **Experience Replay Memory Buffer** using PyTorch. The system continuously collects incoming financial data, stores historical examples, and combines new observations with previously retained samples during incremental training.
+To address this challenge, the application implements an **Experience Replay Memory Buffer** using PyTorch.
 
-The application consists of:
+The system continuously:
 
-- **React:** Interactive desktop dashboard and frontend interface.
-- **FastAPI:** Backend API and application coordination.
-- **PyTorch:** Neural network training and inference.
-- **Experience Replay:** Retention of previously learned examples.
-- **Microsoft SQL Server:** Persistent storage for incoming data and model version metadata.
+1. Collects incoming financial observations.
+2. Stores streaming data in Microsoft SQL Server.
+3. Retains selected historical examples in replay memory.
+4. Combines new observations with previously retained samples.
+5. Updates the existing neural network through incremental training.
+6. Saves updated model weights for future inference.
 
-The main objective is to create a system that can learn from evolving data streams while reducing the impact of catastrophic forgetting.
+### Application Components
+
+| Component | Responsibility |
+|---|---|
+| React | Interactive desktop dashboard and frontend |
+| FastAPI | Backend API and application coordination |
+| PyTorch | Neural network training and inference |
+| Experience Replay | Retention of previously learned examples |
+| Microsoft SQL Server | Persistent storage for streaming data and model metadata |
+
+**Main Goal:** Build a system that adapts to evolving data streams while reducing the impact of catastrophic forgetting.
 
 ---
 
-## The Problem: Catastrophic Forgetting
+## ⚠️ The Problem: Catastrophic Forgetting
 
-Catastrophic forgetting occurs when a neural network learns new information and, in the process, loses some of the knowledge it acquired from previous training data.
+Catastrophic forgetting occurs when a neural network learns new information and, in the process, loses some knowledge acquired during previous training.
 
-Consider a financial prediction model that initially learns patterns from historical financial observations. Later, new financial data arrives, and the model is updated using only the latest observations. The model may become better at recognizing new patterns but worse at recognizing older ones.
+Consider a financial prediction model that initially learns patterns from historical observations. Later, new financial data arrives, and the model is updated using only the latest observations.
+
+The model may become better at recognizing new patterns but worse at recognizing older ones.
 
 ### Traditional Training vs. Continual Learning
 
 | Traditional Retraining | Continual Learning with Experience Replay |
 |---|---|
-| Often requires retraining on a larger historical dataset. | Learns incrementally from new observations and retained examples. |
-| May involve expensive full retraining. | Uses a selected memory buffer during updates. |
-| Can require repeated access to historical data. | Retains selected historical examples for replay. |
-| Model updates can overwrite previously learned patterns. | Replay helps reduce catastrophic forgetting. |
+| Often requires retraining using historical data. | Learns incrementally from new and retained examples. |
+| Can involve expensive full retraining. | Uses a selected memory buffer during updates. |
+| May require repeated access to historical data. | Retains selected historical examples for replay. |
+| Updates can overwrite previously learned patterns. | Replay helps reduce catastrophic forgetting. |
 
-### Project Solution
+### 💡 Project Solution
 
 This project uses Experience Replay to combine two types of training data:
 
-1. **New Data:** Recently received observations from the financial data stream.
-2. **Replay Memory:** Selected historical examples retained from previous training stages.
+**1. New Data**
+- Recently received observations from the financial data stream.
+- Contains new patterns that the model needs to learn.
 
-The neural network trains on this combined dataset so that it can learn new patterns while revisiting previously learned information.
+**2. Replay Memory**
+- Selected historical examples retained from previous training stages.
+- Allows the model to revisit previously learned information.
+
+The neural network trains on this combined dataset, helping it learn new patterns while retaining knowledge from previous observations.
 
 > **Note:** Experience Replay helps reduce catastrophic forgetting, but it does not guarantee that all previously learned knowledge will be preserved.
 
 ---
 
-## Project Objectives
+## 🎯 Project Objectives
 
 - Implement a practical Continual Learning workflow.
 - Understand and address catastrophic forgetting.
@@ -102,7 +121,7 @@ The neural network trains on this combined dataset so that it can learn new patt
 
 ---
 
-## Core Features
+## 🚀 Core Features
 
 ### 1. Streaming Data Ingestion
 
@@ -161,7 +180,9 @@ The application provides an inference workflow using the saved neural network.
 
 ### 7. Interactive Dashboard
 
-The React frontend provides a centralized interface for interacting with the Continual Learning Engine. The dashboard includes:
+The React frontend provides a centralized interface for interacting with the Continual Learning Engine.
+
+The dashboard includes:
 
 - Stream data metrics.
 - Experience Replay status.
@@ -171,7 +192,7 @@ The React frontend provides a centralized interface for interacting with the Con
 
 ---
 
-## How Experience Replay Works
+## 🔄 How Experience Replay Works
 
 Experience Replay is a technique used in Continual Learning to reduce forgetting by retaining selected examples from previous learning stages.
 
@@ -181,54 +202,54 @@ Instead of training the model only on newly received data, the system combines n
 
 Imagine a model that learns from financial data in two stages.
 
-**Stage 1: Historical Learning**
+#### Stage 1: Historical Learning
 
 The model receives its initial training observations.
 
 ```text
 Historical Data
-       |
-       v
-  Neural Network
-       |
-       v
- Initial Model Weights
-       |
-       v
- Select Historical Samples
-       |
-       v
- Experience Replay Buffer
+      |
+      v
+ Neural Network
+      |
+      v
+Initial Model Weights
+      |
+      v
+Select Historical Samples
+      |
+      v
+Experience Replay Buffer
 ```
 
-**Stage 2: Learning New Data**
+#### Stage 2: Learning New Data
 
 New financial observations arrive through the application.
 
 ```text
-         New Data Stream
+        New Data Stream
+               |
+               v
+       New Observations
+               |
+       +-------+--------+
+       |                |
+       v                v
+New Training Data   Replay Memory
+       |                |
+       +--------+-------+
                 |
                 v
-        New Observations
+        Combined Dataset
                 |
-        +-------+--------+
-        |                |
-        v                v
- New Training Data   Replay Memory
-        |                |
-        +--------+-------+
-                 |
-                 v
-         Combined Dataset
-                 |
-                 v
-          PyTorch Training
-                 |
-                 v
-        Updated Model Weights
-                 |
-                 v
-          Save Checkpoint
+                v
+         PyTorch Training
+                |
+                v
+       Updated Model Weights
+                |
+                v
+         Save Checkpoint
 ```
 
 ### Step-by-Step Process
@@ -239,54 +260,56 @@ New financial observations arrive through the application.
 4. **Dataset Combination:** New observations and historical replay examples are combined.
 5. **Incremental Training:** The PyTorch neural network updates its weights using the combined dataset.
 6. **Memory Retention:** A subset of newly processed observations is selected for future replay.
-7. **Checkpointing:** The updated model weights and model version metadata are saved.
+7. **Checkpointing:** Updated model weights and model version metadata are saved.
 
 This approach allows the model to revisit older patterns while learning from newly arriving observations.
 
 ---
 
-## System Architecture
+## 🏗️ System Architecture
 
 The application follows a modular architecture that separates frontend interaction, backend processing, database operations, and machine learning execution.
 
+### Architecture Diagram
+
 ```text
-                  +--------------------------------+
-                  |        REACT FRONTEND          |
-                  |                                |
-                  |  Dashboard Metrics             |
-                  |  Stream Data Ingestion         |
-                  |  Training Trigger              |
-                  |  Model Inference               |
-                  +---------------+----------------+
-                                  |
-                         HTTP / JSON Requests
-                              (Axios)
-                                  |
-                                  v
-                  +--------------------------------+
-                  |         FASTAPI BACKEND        |
-                  |                                |
-                  |  API Routes                    |
-                  |  Request Validation            |
-                  |  Background Processing         |
-                  |  Training Coordination         |
-                  +---------------+----------------+
-                                  |
-                     +------------+------------+
-                     |                         |
-                     v                         v
-          +---------------------+   +-------------------------+
-          |     SQL SERVER      |   |      PYTORCH CORE       |
-          |                     |   |                         |
-          |  data_stream        |   |  Neural Network         |
-          |  model_versions     |   |  Experience Replay      |
-          |                     |   |  Incremental Training   |
-          |  Stream Records     |   |  Model Inference        |
-          |  Replay Flags       |   |  Weight Checkpoint      |
-          +---------------------+   +------------+------------+
-                                                 |
-                                                 v
-                                       latest_cl_model.pt
+                 +--------------------------------+
+                 |        REACT FRONTEND          |
+                 |                                |
+                 |  Dashboard Metrics             |
+                 |  Stream Data Ingestion         |
+                 |  Training Trigger              |
+                 |  Model Inference               |
+                 +---------------+----------------+
+                                 |
+                        HTTP / JSON Requests
+                             (Axios)
+                                 |
+                                 v
+                 +--------------------------------+
+                 |         FASTAPI BACKEND        |
+                 |                                |
+                 |  API Routes                    |
+                 |  Request Validation            |
+                 |  Background Processing         |
+                 |  Training Coordination         |
+                 +---------------+----------------+
+                                 |
+                    +------------+------------+
+                    |                         |
+                    v                         v
+         +---------------------+   +-------------------------+
+         |     SQL SERVER      |   |      PYTORCH CORE       |
+         |                     |   |                         |
+         |  data_stream        |   |  Neural Network         |
+         |  model_versions     |   |  Experience Replay      |
+         |                     |   |  Incremental Training   |
+         |  Stream Records     |   |  Model Inference        |
+         |  Replay Flags       |   |  Weight Checkpoint      |
+         +---------------------+   +------------+------------+
+                                                |
+                                                v
+                                      latest_cl_model.pt
 ```
 
 ### Architecture Components
@@ -310,11 +333,11 @@ The application follows a modular architecture that separates frontend interacti
 - The **SQL Server database** stores streaming records and model version information.
 - The **PyTorch core** performs neural network training and inference.
 - The **Experience Replay Buffer** combines historical examples with newly received data.
-- The updated neural network weights are saved to `latest_cl_model.pt`.
+- Updated neural network weights are saved to `latest_cl_model.pt`.
 
 ---
 
-## Continual Learning Workflow
+## ⚙️ Continual Learning Workflow
 
 The complete application workflow can be divided into four major stages.
 
@@ -337,7 +360,9 @@ The records include information such as:
 
 ### Stage 2: Experience Replay Retrieval
 
-When training is triggered, the backend retrieves the required training samples. The training dataset includes:
+When training is triggered, the backend retrieves the required training samples.
+
+The training dataset includes:
 
 - Newly received, unlearned streaming records.
 - Previously retained historical examples.
@@ -346,7 +371,9 @@ The system combines these records to construct the training dataset.
 
 ### Stage 3: Incremental Model Training
 
-The PyTorch training component receives the combined dataset. It then:
+The PyTorch training component receives the combined dataset.
+
+It then:
 
 1. Prepares the input features and target labels.
 2. Performs neural network training.
@@ -373,7 +400,7 @@ This allows the application to maintain model-related metadata alongside the tra
 
 ---
 
-## Technology Stack
+## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
@@ -402,11 +429,13 @@ This allows the application to maintain model-related metadata alongside the tra
 
 ---
 
-## Database Design
+## 🗄️ Database Design
 
-The application uses Microsoft SQL Server to maintain incoming data records and model version metadata. The database currently includes two important tables.
+The application uses Microsoft SQL Server to maintain incoming data records and model version metadata.
 
-### 1. data_stream
+The database currently includes two important tables.
+
+### 1. `data_stream`
 
 Stores incoming financial observations and replay memory information.
 
@@ -418,11 +447,11 @@ FINANCE.dbo.data_stream
 
 | Column | Description |
 |---|---|
-| f1 | First input feature |
-| f2 | Second input feature |
+| `f1` | First input feature |
+| `f2` | Second input feature |
 | Target Label | Expected output associated with the observation |
 | Timestamp | Time when the observation was recorded |
-| is_in_replay_buffer | Indicates whether the record is retained in replay memory |
+| `is_in_replay_buffer` | Indicates whether the record is retained in replay memory |
 
 #### Replay Buffer Flag
 
@@ -432,9 +461,11 @@ The `is_in_replay_buffer` field identifies records selected for historical repla
 is_in_replay_buffer = 1
 ```
 
-A value of `1` indicates that the observation has been selected for replay memory. This allows the training process to retrieve previously retained examples when preparing a new training dataset.
+A value of `1` indicates that the observation has been selected for replay memory.
 
-### 2. model_versions
+This allows the training process to retrieve previously retained examples when preparing a new training dataset.
+
+### 2. `model_versions`
 
 Stores metadata associated with model checkpoints.
 
@@ -444,11 +475,13 @@ Stores metadata associated with model checkpoints.
 FINANCE.dbo.model_versions
 ```
 
-This table maintains model version information associated with training and checkpoint updates. It helps the application track model-related records independently of the raw streaming data.
+This table maintains model version information associated with training and checkpoint updates.
+
+It helps the application track model-related records independently of the raw streaming data.
 
 ---
 
-## Model Checkpointing
+## 💾 Model Checkpointing
 
 Model checkpointing allows the application to preserve the latest trained neural network weights.
 
@@ -463,29 +496,29 @@ The checkpoint is updated after incremental training.
 ### Checkpoint Workflow
 
 ```text
-      Incremental Training
-              |
-              v
-       Updated Weights
-              |
-              v
-      Save Model Checkpoint
-              |
-              v
-      latest_cl_model.pt
-              |
-              v
-       Load Latest Model
-              |
-              v
-        Model Inference
+     Incremental Training
+             |
+             v
+      Updated Weights
+             |
+             v
+     Save Model Checkpoint
+             |
+             v
+     latest_cl_model.pt
+             |
+             v
+      Load Latest Model
+             |
+             v
+       Model Inference
 ```
 
 The application uses the saved weights to support subsequent inference without requiring the model to be trained from scratch for every prediction.
 
 ---
 
-## Application Screenshots
+## 📸 Application Screenshots
 
 ### 1. Continual Learning Dashboard
 
@@ -501,7 +534,7 @@ The application uses the saved weights to support subsequent inference without r
 
 ---
 
-## Installation and Setup
+## 📥 Installation and Setup
 
 Follow these steps to configure the application locally.
 
@@ -562,17 +595,19 @@ pip install fastapi uvicorn sqlalchemy pyodbc torch pydantic
 
 Make sure Microsoft SQL Server is running and the required database and tables are configured.
 
-The application uses the following database tables:
+The application uses the following database structure:
 
 ```text
 FINANCE
-  |
-  +-- dbo.data_stream
-  |
-  +-- dbo.model_versions
+ |
+ +-- dbo.data_stream
+ |
+ +-- dbo.model_versions
 ```
 
-Configure the SQL Server connection in the backend according to your local database setup. Also ensure that the appropriate Microsoft ODBC Driver is installed for `pyodbc`.
+Configure the SQL Server connection in the backend according to your local database setup.
+
+Also ensure that the appropriate Microsoft ODBC Driver is installed for `pyodbc`.
 
 ### 4. Frontend Setup
 
@@ -596,7 +631,7 @@ npm install axios
 
 ---
 
-## Running the Application
+## ▶️ Running the Application
 
 ### 1. Run the Backend
 
@@ -622,7 +657,7 @@ Open the local URL displayed by Vite in your terminal to access the application.
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 The application is divided into separate frontend and backend components.
 
@@ -655,7 +690,7 @@ Continual-Learning-Engine/
 
 ---
 
-## Technical Concepts Demonstrated
+## 🧪 Technical Concepts Demonstrated
 
 This project combines several important areas of software engineering and machine learning.
 
@@ -693,7 +728,7 @@ Connecting a React dashboard with a Python machine learning backend through HTTP
 
 ---
 
-## Future Improvements
+## 🔮 Future Improvements
 
 The system can be extended with additional Continual Learning and MLOps capabilities.
 
@@ -712,11 +747,18 @@ The system can be extended with additional Continual Learning and MLOps capabili
 
 ---
 
-## About the Project
+## 👨‍💻 About the Project
 
 The **Continual Learning Engine** was developed to explore the practical implementation of Continual Learning and Experience Replay in a complete software application.
 
-Unlike a traditional machine learning notebook that trains a model on a fixed dataset, this project combines a streaming data pipeline, persistent database storage, incremental neural network training, and an interactive desktop dashboard.
+Unlike a traditional machine learning notebook that trains a model on a fixed dataset, this project combines:
+
+- A streaming data pipeline.
+- Persistent database storage.
+- Incremental neural network training.
+- Experience Replay Memory.
+- Model checkpointing and inference.
+- An interactive desktop dashboard.
 
 The project demonstrates how machine learning concepts can be integrated into a full-stack application using Python, PyTorch, FastAPI, React, and Microsoft SQL Server.
 
