@@ -69,7 +69,7 @@ observations during incremental training.
 The application brings together deep learning, backend APIs, database
 management, and frontend development in one system.
 
-### Key highlights
+### Key Highlights
 
 -   🧠 Learn from incoming financial observations.
 -   🔄 Update an existing neural network through incremental training.
@@ -83,7 +83,7 @@ management, and frontend development in one system.
 -   ⚙️ Coordinate training operations through the backend.
 -   📊 Use a React dashboard to interact with the application.
 
-### Project at a glance
+### Project at a Glance
 
   Item                      Details
   ------------------------- ---------------------------
@@ -105,7 +105,7 @@ management, and frontend development in one system.
 
 ## ⚠️ Problem Statement
 
-### What is catastrophic forgetting?
+### What Is Catastrophic Forgetting?
 
 Catastrophic forgetting happens when a neural network learns new
 information but loses some of the knowledge it gained during earlier
@@ -119,7 +119,7 @@ observations, its performance on earlier patterns may become worse.
 This creates a challenge for systems that need to learn continuously as
 new data becomes available.
 
-### Traditional machine learning and continual learning
+### Traditional Machine Learning vs. Continual Learning
 
   -----------------------------------------------------------------------
   Traditional machine learning        Continual learning
@@ -137,7 +137,7 @@ new data becomes available.
   trained only on new data.           reduce forgetting.
   -----------------------------------------------------------------------
 
-### Main challenges
+### Main Challenges
 
 The application focuses on two goals:
 
@@ -160,7 +160,7 @@ training stages before updating the existing neural network.
 
 The solution has three main parts.
 
-### 1. Incoming data
+### 1. Incoming Data
 
 New financial observations are received through the backend API.
 
@@ -168,7 +168,7 @@ New financial observations are received through the backend API.
 -   Store the received records in SQL Server.
 -   Make eligible records available to the training workflow.
 
-### 2. Historical replay data
+### 2. Historical Replay Data
 
 The replay memory buffer keeps selected examples from earlier training
 stages.
@@ -177,7 +177,7 @@ stages.
 -   Retrieve stored examples when another training stage begins.
 -   Reuse these examples alongside new observations.
 
-### 3. Incremental model training
+### 3. Incremental Model Training
 
 The system prepares a combined dataset containing new observations and
 replay samples. PyTorch then updates the existing neural network.
@@ -189,7 +189,7 @@ examples, rather than training only on the latest observations.
 
 ## 🚀 Key Features
 
-### 1. Streaming data ingestion
+### 1. Streaming Data Ingestion
 
 The application accepts incoming financial observations through HTTP API
 requests.
@@ -199,7 +199,7 @@ requests.
 -   Maintain input features and target labels.
 -   Track records used by training operations.
 
-### 2. Experience Replay memory buffer
+### 2. Experience Replay Memory Buffer
 
 The replay buffer is the main mechanism used to revisit historical
 training examples.
@@ -209,7 +209,7 @@ training examples.
 -   Combine replay samples with incoming data.
 -   Reuse previous examples during incremental updates.
 
-### 3. Incremental neural network training
+### 3. Incremental Neural Network Training
 
 The application uses PyTorch to update an existing neural network with
 new observations and historical replay samples.
@@ -222,7 +222,7 @@ new observations and historical replay samples.
 4.  Update the neural network parameters using PyTorch.
 5.  Save the updated model checkpoint.
 
-### 4. Background training execution
+### 4. Background Training Execution
 
 FastAPI coordinates training operations through backend processing.
 
@@ -231,7 +231,7 @@ FastAPI coordinates training operations through backend processing.
     where configured.
 -   Coordinate the incremental learning workflow.
 
-### 5. Model checkpointing
+### 5. Model Checkpointing
 
 The application saves model parameters so they can be reused later.
 
@@ -240,7 +240,7 @@ The application saves model parameters so they can be reused later.
 -   Store checkpoint-related metadata in SQL Server.
 -   Load saved parameters for later training or inference.
 
-### 6. Model inference
+### 6. Model Inference
 
 The inference workflow uses the latest available model checkpoint.
 
@@ -249,7 +249,7 @@ The inference workflow uses the latest available model checkpoint.
 -   Generate predictions.
 -   Return prediction results for display in the frontend.
 
-### 7. Interactive dashboard
+### 7. Interactive Dashboard
 
 The React frontend provides an interface for working with the learning
 engine.
@@ -271,155 +271,155 @@ later training.
 Instead of training only on newly received observations, the system
 combines new data with historical samples from the replay memory buffer.
 
-### Stage 1: Initial learning
+### Stage 1: Initial Learning
 
 The neural network is first trained using the available historical
 observations. Selected examples are kept for future replay.
 
 ``` text
-     Historical Data
-            |
-            v
-     Neural Network
-            |
-            v
-       Initial Model
-            |
-            v
-  Select Historical Samples
-            |
-            v
-  Experience Replay Buffer
+Historical Data
+      |
+      v
+Neural Network
+      |
+      v
+Initial Model
+      |
+      v
+Select Historical Samples
+      |
+      v
+Experience Replay Buffer
 ```
 
-### Stage 2: New data arrives
+### Stage 2: New Data Arrives
 
 New financial observations are received by FastAPI and stored in SQL
 Server.
 
 ``` text
-      Incoming Data
-            |
-            v
-          FastAPI
-            |
-            v
-    Microsoft SQL Server
-            |
-            v
-   New Training Observations
+Incoming Data
+      |
+      v
+    FastAPI
+      |
+      v
+Microsoft SQL Server
+      |
+      v
+New Training Observations
 ```
 
-### Stage 3: Retrieve historical samples
+### Stage 3: Retrieve Historical Samples
 
 The training workflow selects historical examples from the replay
 buffer.
 
 ``` text
-  Experience Replay Buffer
-            |
-            v
-    Retrieve Old Samples
-            |
-            v
-     Historical Examples
+Experience Replay Buffer
+      |
+      v
+Retrieve Old Samples
+      |
+      v
+Historical Examples
 ```
 
-### Stage 4: Combine the datasets
+### Stage 4: Combine the Datasets
 
 New observations and historical replay samples are prepared as a
 combined training dataset.
 
 ``` text
-      New Observations
-            |
-            v
-      Combined Dataset
-            ^
-            |
-  Historical Replay Samples
+    New Observations
+          |
+          v
+    Combined Dataset
+          ^
+          |
+Historical Replay Samples
 ```
 
-### Stage 5: Update the model
+### Stage 5: Update the Model
 
 The existing neural network is updated using the combined dataset.
 
 ``` text
-      Combined Dataset
-            |
-            v
-   PyTorch Neural Network
-            |
-            v
-    Updated Model Weights
+Combined Dataset
+      |
+      v
+PyTorch Neural Network
+      |
+      v
+Updated Model Weights
 ```
 
-### Stage 6: Save the model and maintain memory
+### Stage 6: Save the Model and Maintain Memory
 
 After training, the updated model parameters are saved. The replay
 memory is also maintained for future learning stages.
 
 ``` text
-        Updated Model
-            |
-       +----+----+
-       |         |
-       v         v
-   Save Model  Maintain Replay
-   Checkpoint     Memory
-       |         |
-       v         v
-   Latest Model  Future Replay
+       Updated Model
+          |
+     +----+----+
+     |         |
+     v         v
+ Save Model  Maintain Replay
+ Checkpoint     Memory
+     |         |
+     v         v
+ Latest Model Future Replay
 ```
 
-### Complete learning cycle
+### Complete Learning Cycle
 
 ``` text
-    Initial Historical Data
-            |
-            v
-       Initial Training
-            |
-            v
-         Initial Model
-            |
-            v
-   Experience Replay Buffer
-            |
-            v
-      Incoming New Data
-            |
-            v
-           FastAPI
-            |
-            v
-        SQL Server
-            |
-            v
-    Retrieve New Samples
-            |
-            v
- Retrieve Historical Samples
-            |
-            v
-    Combine Both Datasets
-            |
-            v
-  Incremental Model Training
-            |
-            v
-        Updated Model
-            |
-       +----+----+
-       |         |
-       v         v
-   Save Model  Maintain Replay
-   Checkpoint     Memory
-       |         |
-       +----+----+
-            |
-            v
-    Next Learning Cycle
+Initial Historical Data
+          |
+          v
+    Initial Training
+          |
+          v
+      Initial Model
+          |
+          v
+Experience Replay Buffer
+          |
+          v
+   Incoming New Data
+          |
+          v
+        FastAPI
+          |
+          v
+     SQL Server
+          |
+          v
+  Retrieve New Samples
+          |
+          v
+Retrieve Historical Samples
+          |
+          v
+  Combine Both Datasets
+          |
+          v
+Incremental Model Training
+          |
+          v
+      Updated Model
+          |
+     +----+----+
+     |         |
+     v         v
+ Save Model  Maintain Replay
+ Checkpoint     Memory
+     |         |
+     +----+----+
+          |
+          v
+  Next Learning Cycle
 ```
 
 **Key idea:** The model learns from new observations while also
@@ -438,7 +438,7 @@ The React frontend communicates with the FastAPI backend. The backend
 coordinates data ingestion, database access, replay sample retrieval,
 model training, checkpoint management, and inference.
 
-### High-level architecture
+### High-Level Architecture
 
 ``` text
                   +----------------------+
@@ -460,41 +460,41 @@ model training, checkpoint management, and inference.
                   |      Backend API     |
                   +----------+-----------+
                              |
-          +------------------+------------------+
-          |                  |                  |
-          v                  v                  v
-    +-----------+      +-----------+      +-----------+
-    |   Data    |      |  Training |      | Inference  |
-    | Ingestion |      |  Service  |      |  Service  |
-    +-----+-----+      +-----+-----+      +-----+-----+
-          |                  |                  |
-          v                  v                  |
-    +--------------------------------+          |
-    |       Microsoft SQL Server     |          |
-    |       Streaming Data           |          |
-    |       Model Metadata           |          |
-    +----------------+---------------+          |
-                     |                          |
-                     v                          |
-            +------------------+                |
-            | Experience Replay|                |
-            |      Buffer      |                |
-            +--------+---------+                |
-                     |                          |
-                     v                          |
-            +------------------+                |
-            | PyTorch Neural   |                |
-            |     Network      |                |
-            +--------+---------+                |
-                     |                          |
-                     v                          |
-            +------------------+                |
-            | Model Checkpoint |<---------------+
-            | latest_cl_model.pt
-            +------------------+
+        +--------------------+--------------------+
+        |                    |                    |
+        v                    v                    v
+  +-----------+        +-----------+        +-----------+
+  |   Data    |        |  Training |        | Inference |
+  | Ingestion |        |  Service  |        |  Service  |
+  +-----+-----+        +-----+-----+        +-----+-----+
+        |                    |                    |
+        v                    v                    |
+  +--------------------------------+              |
+  |       Microsoft SQL Server     |              |
+  |       Streaming Data           |              |
+  |       Model Metadata           |              |
+  +----------------+---------------+              |
+                   |                              |
+                   v                              |
+          +------------------+                    |
+          | Experience Replay|                    |
+          |      Buffer      |                    |
+          +--------+---------+                    |
+                   |                              |
+                   v                              |
+          +------------------+                    |
+          | PyTorch Neural   |                    |
+          |     Network      |                    |
+          +--------+---------+                    |
+                   |                              |
+                   v                              |
+          +------------------+                    |
+          | Model Checkpoint |<-------------------+
+          | latest_cl_model.pt
+          +------------------+
 ```
 
-### Architecture components
+### Architecture Components
 
   -----------------------------------------------------------------------
   Component                           Responsibility
@@ -524,7 +524,7 @@ model training, checkpoint management, and inference.
                                       parameters.
   -----------------------------------------------------------------------
 
-### Architecture benefits
+### Architecture Benefits
 
 -   Separates application responsibilities into modules.
 -   Allows frontend and backend development to be handled independently.
@@ -590,7 +590,7 @@ used to update the existing neural network.
 The project combines machine learning, backend development, frontend
 development, and database technologies.
 
-### Backend and machine learning
+### Backend and Machine Learning
 
   -----------------------------------------------------------------------
   Technology                          Purpose
@@ -617,7 +617,7 @@ development, and database technologies.
   Tailwind CSS   Responsive interface styling.
   Axios          HTTP communication with the backend.
 
-### Main technical areas
+### Main Technical Areas
 
 -   Continual Learning
 -   Catastrophic Forgetting
@@ -638,7 +638,7 @@ Microsoft SQL Server is used as the application's persistent storage
 layer. It stores incoming financial observations and model-related
 metadata used by the continual learning workflow.
 
-### Main database tables
+### Main Database Tables
 
   -----------------------------------------------------------------------
   Table                               Purpose
@@ -650,7 +650,7 @@ metadata used by the continual learning workflow.
                                       checkpoint-related metadata.
   -----------------------------------------------------------------------
 
-### Data managed by the database
+### Data Managed by the Database
 
   -----------------------------------------------------------------------
   Data category                       Description
@@ -669,7 +669,7 @@ metadata used by the continual learning workflow.
                                       checkpoints and versions.
   -----------------------------------------------------------------------
 
-### Database integration
+### Database Integration
 
 SQLAlchemy is used by the FastAPI backend to communicate with Microsoft
 SQL Server.
@@ -694,30 +694,30 @@ the application can load a saved checkpoint and continue updating the
 model, provided the model architecture and checkpoint format are
 compatible.
 
-### Checkpoint workflow
+### Checkpoint Workflow
 
 ``` text
-    Incremental Training
-            |
-            v
-      Updated Weights
-            |
-            v
-      Save Checkpoint
-            |
-            v
-     latest_cl_model.pt
-            |
-       +----+----+
-       |         |
-       v         v
-    Load Model  Store Metadata
-       |
-       v
-     Inference
+Incremental Training
+        |
+        v
+  Updated Weights
+        |
+        v
+  Save Checkpoint
+        |
+        v
+ latest_cl_model.pt
+        |
+   +----+----+
+   |         |
+   v         v
+Load Model  Store Metadata
+   |
+   v
+ Inference
 ```
 
-### Checkpoint details
+### Checkpoint Details
 
   Item        Description
   ----------- -----------------------------------------
@@ -727,7 +727,7 @@ compatible.
   Purpose     Store trained neural network parameters
   Usage       Subsequent training and inference
 
-### Why checkpointing matters
+### Why Checkpointing Matters
 
 -   Preserves the latest saved model parameters.
 -   Avoids unnecessary reinitialization and initial training.
@@ -743,7 +743,7 @@ Add screenshots of your actual application in the `screenshots/`
 directory. The paths below are examples; make sure the filenames match
 the images committed to your repository.
 
-### 1. Main dashboard
+### 1. Main Dashboard
 
 ![Main Dashboard](screenshots/dashboard.png)
 
@@ -751,11 +751,11 @@ the images committed to your repository.
 
 ![Experience Replay](screenshots/experience-replay.png)
 
-### 3. Model training
+### 3. Model Training
 
 ![Model Training](screenshots/model-training.png)
 
-### 4. Model inference
+### 4. Model Inference
 
 ![Model Inference](screenshots/model-inference.png)
 
@@ -776,7 +776,7 @@ Install the following tools before starting:
 -   Git
 -   Visual Studio Code or another code editor
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 Replace `YOUR_REPOSITORY_URL` with your actual Git repository URL.
 
@@ -785,7 +785,7 @@ git clone YOUR_REPOSITORY_URL
 cd Continual-Learning-Engine
 ```
 
-### 2. Set up the backend
+### 2. Set Up the Backend
 
 Open a terminal and move into the backend directory:
 
@@ -819,7 +819,7 @@ Install the backend dependencies:
 pip install -r requirements.txt
 ```
 
-### 3. Configure the database
+### 3. Configure the Database
 
 1.  Open SQL Server Management Studio.
 2.  Connect to your SQL Server instance.
@@ -831,7 +831,7 @@ pip install -r requirements.txt
 control. Use environment variables or a local `.env` file, and do not
 commit passwords or other secrets to Git.
 
-### 4. Set up the frontend
+### 4. Set Up the Frontend
 
 Open a separate terminal and move to the frontend directory from the
 repository root:
@@ -852,7 +852,7 @@ npm install
 
 Run the backend and frontend in separate terminals.
 
-### 1. Start the backend
+### 1. Start the Backend
 
 In the backend terminal, activate the virtual environment and run:
 
@@ -876,7 +876,7 @@ http://127.0.0.1:8000
 http://127.0.0.1:8000/docs
 ```
 
-### 2. Start the frontend
+### 2. Start the Frontend
 
 In another terminal, move to the frontend directory and run:
 
@@ -996,7 +996,7 @@ Continual-Learning-Engine/
 This project provides practical experience in machine learning and
 full-stack software development.
 
-### Machine learning and deep learning
+### Machine Learning and Deep Learning
 
 -   Understanding continual learning and catastrophic forgetting.
 -   Implementing Experience Replay for neural networks.
@@ -1004,7 +1004,7 @@ full-stack software development.
 -   Understanding model training and inference.
 -   Saving and reusing model checkpoints.
 
-### Backend development
+### Backend Development
 
 -   Developing REST APIs with FastAPI.
 -   Managing incoming data through backend services.
@@ -1012,21 +1012,21 @@ full-stack software development.
 -   Organizing training and inference workflows.
 -   Working with background processing.
 
-### Database management
+### Database Management
 
 -   Working with Microsoft SQL Server.
 -   Connecting Python applications to databases using SQLAlchemy.
 -   Managing incoming financial observations.
 -   Maintaining model-related metadata.
 
-### Frontend development
+### Frontend Development
 
 -   Building interactive dashboards using React.
 -   Styling interfaces with Tailwind CSS.
 -   Communicating with backend APIs using Axios.
 -   Displaying training and inference information.
 
-### Software engineering
+### Software Engineering
 
 -   Designing a modular application architecture.
 -   Integrating frontend and backend components.
@@ -1040,7 +1040,7 @@ full-stack software development.
 The project can be extended with additional features to improve model
 evaluation, memory management, and application monitoring.
 
-### Machine learning improvements
+### Machine Learning Improvements
 
 -   [ ] **Elastic Weight Consolidation (EWC):** Add another continual
     learning technique for comparison.
@@ -1055,7 +1055,7 @@ evaluation, memory management, and application monitoring.
 -   [ ] **Multiple data streams:** Support additional data sources or
     prediction tasks.
 
-### Model management
+### Model Management
 
 -   [ ] **Model version history:** Track and restore earlier model
     checkpoints.
@@ -1067,7 +1067,7 @@ evaluation, memory management, and application monitoring.
 -   [ ] **Model evaluation:** Evaluate predictions using a separate
     historical test dataset.
 
-### Dashboard improvements
+### Dashboard Improvements
 
 -   [ ] **Training visualization:** Display training progress and
     metrics.
